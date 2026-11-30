@@ -1,32 +1,18 @@
 #pragma once
 
-#include <cstdint>
 #include <iosfwd>
+#include <variant>
 
-class Value {
+#include "Array.hpp"
+#include "Int.hpp"
+#include "String.hpp"
+
+class Value final : public std::variant<Int, String, Array> {
 public:
-    Value() noexcept;
-    explicit Value(int32_t value) noexcept;
-    explicit Value(bool value) noexcept;
+    using variant::variant;
 
-    explicit operator bool() const noexcept;
-
-    Value operator+(const Value& other) const;
-    Value operator-(const Value& other) const;
-    Value operator*(const Value& other) const;
-    Value operator/(const Value& other) const;
-    Value operator%(const Value& other) const;
-
-    bool operator==(const Value& other) const noexcept;
-    bool operator!=(const Value& other) const noexcept;
-    bool operator<(const Value& other) const noexcept;
-    bool operator>(const Value& other) const noexcept;
-    bool operator<=(const Value& other) const noexcept;
-    bool operator>=(const Value& other) const noexcept;
-
-    friend std::ostream& operator<<(std::ostream& out, const Value& other);
-    friend std::istream& operator>>(std::istream& in, Value& other);
-
-private:
-    int32_t value_;
+    explicit operator bool() const;
 };
+
+std::ostream& operator<<(std::ostream& out, const Value& other);
+std::istream& operator>>(std::istream& in, Value& other);

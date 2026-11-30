@@ -1,5 +1,8 @@
 add_library(value
-    Value.cpp
+	Int.cpp
+	String.cpp
+	Array.cpp
+	Value.cpp
 )
 
 target_include_directories(value PUBLIC ${PROJECT_SOURCE_DIR}/lib)

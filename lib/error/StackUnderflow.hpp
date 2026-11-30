@@ -5,5 +5,6 @@
 class StackUnderflow final : public RuntimeError {
 public:
     StackUnderflow()
-    : RuntimeError("stack underflow") { }
+    : RuntimeError("stack underflow")
+    { }
 };
