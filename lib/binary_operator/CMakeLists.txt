@@ -1,6 +1,15 @@
 add_library(binary_operator
-    registry/BinaryOperatorRegistry.cpp
-    registry/factory/BinaryOperatorRegistryFactory.cpp
+	arithmetic/Add.cpp
+	arithmetic/Sub.cpp
+	arithmetic/Mul.cpp
+	arithmetic/Div.cpp
+	arithmetic/Mod.cpp
+	comparison/Eq.cpp
+	comparison/Lt.cpp
+	logical/And.cpp
+	logical/Or.cpp
+	registry/BinaryOperatorRegistry.cpp
+	registry/factory/BinaryOperatorRegistryFactory.cpp
 )
 
 target_include_directories(binary_operator PUBLIC ${PROJECT_SOURCE_DIR}/lib)

@@ -1,6 +1,18 @@
 #pragma once
 
-#include "Gt.hpp"
-#include "binary_operator/combinator/Swapped.hpp"
+#include "binary_operator/IBinaryOperator.hpp"
 
-using Lt = Swapped<Gt>;
+class Lt final : public IBinaryOperator {
+public:
+    Value Apply(const Value& lhs, const Value& rhs) const override;
+
+private:
+    struct Rules final {
+        bool operator()(const Int& lhs, const Int& rhs) const;
+        bool operator()(const String& lhs, const String& rhs) const;
+        bool operator()(const Array& lhs, const Array& rhs) const;
+
+        template <typename Left, typename Right>
+        bool operator()(const Left& lhs, const Right& rhs) const;
+    };
+};
