@@ -28,8 +28,8 @@ IStmtPtr JsonStatementParserRegistry::Parse(const JsonParser& parser, const nloh
     }
 
     if (node.is_object()) {
-        for (auto item = node.begin(); item != node.end(); ++item) {
-            auto entry = parsers_.find(item.key());
+        for (const auto& [key, _] : node.items()) {
+            auto entry = parsers_.find(key);
             if (entry != parsers_.end()) {
                 return entry->second->Parse(parser, node);
             }
