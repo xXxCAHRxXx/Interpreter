@@ -1,20 +1,20 @@
 #pragma once
 
-#include <string>
-
 #include "frontend/ast/expression/IExpr.hpp"
 #include "frontend/ast/statement/IStmt.hpp"
 
-class Assign final : public IStmt {
+class ElemAssign final : public IStmt {
 public:
-    Assign(std::string name, IExprPtr value);
+    ElemAssign(IExprPtr container, IExprPtr index, IExprPtr value);
 
-    const std::string& GetName() const noexcept;
+    IExprPtr GetContainer() const noexcept;
+    IExprPtr GetIndex() const noexcept;
     IExprPtr GetValue() const noexcept;
 
     void Accept(IStmtVisitor& visitor) const override;
 
 private:
-    std::string name_;
+    IExprPtr container_;
+    IExprPtr index_;
     IExprPtr value_;
 };
