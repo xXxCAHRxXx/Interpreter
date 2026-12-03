@@ -13,7 +13,7 @@
 #include "frontend/ast/expression/StringLiteral.hpp"
 #include "frontend/ast/expression/Var.hpp"
 
-ExpressionEvaluator::ExpressionEvaluator(IValueReaderPtr values)
+ExpressionEvaluator::ExpressionEvaluator(IValueStorePtr values)
 : values_(std::move(values)) { }
 
 Value ExpressionEvaluator::Evaluate(IExprPtr expr) {
@@ -26,8 +26,14 @@ void ExpressionEvaluator::Visit(const Var& node) {
     result_ = values_->Get(node.GetName());
 }
 
+void ExpressionEvaluator::Visit(const Elem& node) {
+    Value container = Evaluate(node.GetContainer());
+    Value index = Evaluate(node.GetIndex());
+    result_ = std::visit(ElemRules(), container, index);
+}
+
 void ExpressionEvaluator::Visit(const IntLiteral& node) {
-    result_ = node.GetValue();
+    result_ = Int(node.GetValue());
 }
 
 void ExpressionEvaluator::Visit(const StringLiteral& node) {
@@ -46,20 +52,11 @@ void ExpressionEvaluator::Visit(const ArrayLiteral& node) {
 void ExpressionEvaluator::Visit(const BinOp& node) {
     Value lhs = Evaluate(node.GetLhs());
     Value rhs = Evaluate(node.GetRhs());
-
     result_ = node.GetOperator()->Apply(lhs, rhs);
-}
-
-void ExpressionEvaluator::Visit(const Elem& node) {
-    Value container = Evaluate(node.GetContainer());
-    Value index = Evaluate(node.GetIndex());
-
-    result_ = std::visit(ElemRules(), container, index);
 }
 
 void ExpressionEvaluator::Visit(const Length& node) {
     Value container = Evaluate(node.GetExpr());
-
     result_ = std::visit(LengthRules(), container);
 }
 

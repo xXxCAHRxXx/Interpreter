@@ -1,16 +1,17 @@
 #pragma once
 
+#include <cstdint>
+
 #include "IExpr.hpp"
-#include "value/Int.hpp"
 
 class IntLiteral final : public IExpr {
 public:
-    IntLiteral(Int value);
+    IntLiteral(std::int32_t value);
 
-    Int GetValue() const noexcept;
+    std::int32_t GetValue() const noexcept;
 
     void Accept(IExprVisitor& visitor) const override;
 
 private:
-    Int value_;
+    std::int32_t value_;
 };

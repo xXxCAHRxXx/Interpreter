@@ -2,10 +2,10 @@
 
 #include "visitor/IExprVisitor.hpp"
 
-IntLiteral::IntLiteral(Int value)
+IntLiteral::IntLiteral(std::int32_t value)
 : value_(value) { }
 
-Int IntLiteral::GetValue() const noexcept {
+std::int32_t IntLiteral::GetValue() const noexcept {
     return value_;
 }
 

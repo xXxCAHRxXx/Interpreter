@@ -12,5 +12,5 @@ IExprPtr IntLiteralParser::Parse(const JsonParser&, const nlohmann::json& node) 
         throw SyntaxError("constant must be an integer");
     }
 
-    return std::make_shared<IntLiteral>(Int(literal.get<std::int32_t>()));
+    return std::make_shared<IntLiteral>(literal.get<std::int32_t>());
 }
