@@ -3,14 +3,19 @@
 #include <memory>
 #include <string>
 
+#include "backend/bytecode/instruction/ArrayInstruction.hpp"
 #include "backend/bytecode/instruction/BinaryOperationInstruction.hpp"
 #include "backend/bytecode/instruction/ConstantInstruction.hpp"
+#include "backend/bytecode/instruction/ElemInstruction.hpp"
 #include "backend/bytecode/instruction/JumpInstruction.hpp"
 #include "backend/bytecode/instruction/JumpNotZeroInstruction.hpp"
 #include "backend/bytecode/instruction/JumpZeroInstruction.hpp"
+#include "backend/bytecode/instruction/LengthInstruction.hpp"
 #include "backend/bytecode/instruction/LoadInstruction.hpp"
 #include "backend/bytecode/instruction/ReadInstruction.hpp"
+#include "backend/bytecode/instruction/SetInstruction.hpp"
 #include "backend/bytecode/instruction/StoreInstruction.hpp"
+#include "backend/bytecode/instruction/StringInstruction.hpp"
 #include "backend/bytecode/instruction/WriteInstruction.hpp"
 
 Compiler::Compiler()
@@ -29,8 +34,26 @@ void Compiler::Visit(const Var& node) {
     builder_.AddInstruction(std::make_shared<LoadInstruction>(node.GetName()));
 }
 
-void Compiler::Visit(const Const& node) {
+void Compiler::Visit(const Elem& node) {
+    node.GetContainer()->Accept(*this);
+    node.GetIndex()->Accept(*this);
+    builder_.AddInstruction(std::make_shared<ElemInstruction>());
+}
+
+void Compiler::Visit(const IntLiteral& node) {
     builder_.AddInstruction(std::make_shared<ConstantInstruction>(node.GetValue()));
+}
+
+void Compiler::Visit(const StringLiteral& node) {
+    builder_.AddInstruction(std::make_shared<StringInstruction>(node.GetValue()));
+}
+
+void Compiler::Visit(const ArrayLiteral& node) {
+    for (const auto& element : node.GetElements()) {
+        element->Accept(*this);
+    }
+
+    builder_.AddInstruction(std::make_shared<ArrayInstruction>(node.GetElements().size()));
 }
 
 void Compiler::Visit(const BinOp& node) {
@@ -39,11 +62,23 @@ void Compiler::Visit(const BinOp& node) {
     builder_.AddInstruction(std::make_shared<BinaryOperationInstruction>(node.GetOperator()));
 }
 
+void Compiler::Visit(const Length& node) {
+    node.GetExpr()->Accept(*this);
+    builder_.AddInstruction(std::make_shared<LengthInstruction>());
+}
+
 void Compiler::Visit(const Skip&) { }
 
-void Compiler::Visit(const Assign& node) {
+void Compiler::Visit(const VarAssign& node) {
     node.GetValue()->Accept(*this);
     builder_.AddInstruction(std::make_shared<StoreInstruction>(node.GetName()));
+}
+
+void Compiler::Visit(const ElemAssign& node) {
+    node.GetContainer()->Accept(*this);
+    node.GetIndex()->Accept(*this);
+    node.GetValue()->Accept(*this);
+    builder_.AddInstruction(std::make_shared<SetInstruction>());
 }
 
 void Compiler::Visit(const Read& node) {
@@ -91,7 +126,7 @@ void Compiler::Visit(const DoWhile& node) {
 }
 
 void Compiler::Visit(const Block& node) {
-    for (auto statement : node.GetStatements()) {
+    for (const auto& statement : node.GetStatements()) {
         statement->Accept(*this);
     }
 }
