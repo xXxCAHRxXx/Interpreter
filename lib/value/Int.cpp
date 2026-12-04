@@ -44,7 +44,7 @@ Int Int::operator%(const Int& other) const {
 }
 
 std::ostream& operator<<(std::ostream& out, const Int& other) {
-    return out << other.GetValue();
+    return out << other.value_;
 }
 
 std::istream& operator>>(std::istream& in, Int& other) {

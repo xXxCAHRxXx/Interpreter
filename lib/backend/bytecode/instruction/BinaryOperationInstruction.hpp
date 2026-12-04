@@ -1,7 +1,7 @@
 #pragma once
 
 #include "IInstruction.hpp"
-#include "binary_operator/IBinaryOperator.hpp"
+#include "operation/binary/IBinaryOperator.hpp"
 
 class BinaryOperationInstruction final : public IInstruction {
 public:

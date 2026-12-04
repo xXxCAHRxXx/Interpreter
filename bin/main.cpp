@@ -6,7 +6,7 @@
 #include <string_view>
 #include <utility>
 
-#include "binary_operator/registry/factory/BinaryOperatorRegistryFactory.hpp"
+#include "operation/binary/registry/factory/BinaryOperatorRegistryFactory.hpp"
 #include "error/InterpreterError.hpp"
 #include "frontend/parser/IParser.hpp"
 #include "frontend/parser/json/JsonParser.hpp"

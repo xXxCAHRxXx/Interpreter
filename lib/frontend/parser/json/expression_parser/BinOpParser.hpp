@@ -1,6 +1,6 @@
 #pragma once
 
-#include "binary_operator/registry/BinaryOperatorRegistry.hpp"
+#include "operation/binary/registry/BinaryOperatorRegistry.hpp"
 #include "frontend/parser/json/expression_parser/IJsonExpressionParser.hpp"
 
 class BinOpParser final : public IJsonExpressionParser {

@@ -6,7 +6,7 @@
 #include <utility>
 #include <vector>
 
-#include "binary_operator/registry/factory/BinaryOperatorRegistryFactory.hpp"
+#include "operation/binary/registry/factory/BinaryOperatorRegistryFactory.hpp"
 #include "frontend/ast/expression/BinOp.hpp"
 #include "frontend/ast/expression/Const.hpp"
 #include "frontend/ast/expression/Var.hpp"

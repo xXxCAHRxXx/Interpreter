@@ -1,7 +1,7 @@
 #pragma once
 
 #include "IExpr.hpp"
-#include "binary_operator/IBinaryOperator.hpp"
+#include "operation/binary/IBinaryOperator.hpp"
 
 class BinOp : public IExpr {
 public:

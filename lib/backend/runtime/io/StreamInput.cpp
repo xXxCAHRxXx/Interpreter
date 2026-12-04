@@ -1,6 +1,5 @@
 #include "StreamInput.hpp"
 
-#include <cstdint>
 #include <istream>
 
 #include "error/InvalidInput.hpp"
@@ -10,7 +9,7 @@ StreamInput::StreamInput(std::istream& in)
 
 Value StreamInput::Read() {
     Value value;
-    if (!(in_ >> value)) {
+    if (!read_operation_.Apply(in_, value)) {
         throw InvalidInput();
     }
 

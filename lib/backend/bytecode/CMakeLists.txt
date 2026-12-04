@@ -26,4 +26,4 @@ add_library(bytecode
 )
 
 target_include_directories(bytecode PUBLIC ${PROJECT_SOURCE_DIR}/lib)
-target_link_libraries(bytecode PUBLIC ast runtime binary_operator value error Microsoft.GSL::GSL)
+target_link_libraries(bytecode PUBLIC ast runtime operation value error Microsoft.GSL::GSL)

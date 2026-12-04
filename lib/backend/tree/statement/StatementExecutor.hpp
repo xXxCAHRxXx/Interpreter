@@ -8,6 +8,8 @@
 #include "frontend/ast/expression/IExpr.hpp"
 #include "frontend/ast/statement/IStmt.hpp"
 #include "frontend/ast/statement/visitor/IStmtVisitor.hpp"
+#include "operation/ElemAssignOperation.hpp"
+#include "operation/ToBoolOperation.hpp"
 #include "value/Value.hpp"
 
 class StatementExecutor final : public IStmtVisitor, public IStatementExecutor {
@@ -30,23 +32,12 @@ public:
     void Visit(const Block& node) override;
 
 private:
-    struct ElemAssignRules final {
-        void operator()(const String& container, const Int& index, const Int& value) const;
-
-        template <typename Element>
-        void operator()(const String& container, const Int& index, const Element& value) const;
-
-        template <typename Element>
-        void operator()(const Array& container, const Int& index, const Element& value) const;
-
-        template <typename Container, typename Index, typename Element>
-        void operator()(const Container& container, const Index& index, const Element& value) const;
-    };
-
     Value evaluate(IExprPtr expr) const;
 
     IValueStorePtr values_;
     IExpressionEvaluatorFactoryPtr evaluator_factory_;
     IInputPtr input_;
     IOutputPtr output_;
+    ElemAssignOperation elem_assign_operation_;
+    ToBoolOperation to_bool_operation_;
 };

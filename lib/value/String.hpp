@@ -38,9 +38,9 @@ public:
     bool operator==(const String& other) const noexcept;
     std::strong_ordering operator<=>(const String& other) const noexcept;
 
+    friend std::ostream& operator<<(std::ostream& out, const String& other);
+    friend std::istream& operator>>(std::istream& in, String& other);
+
 private:
     std::shared_ptr<std::string> value_;
 };
-
-std::ostream& operator<<(std::ostream& out, const String& text);
-std::istream& operator>>(std::istream& in, String& text);

@@ -17,7 +17,7 @@
 #include "backend/runtime/environment/Environment.hpp"
 #include "backend/runtime/io/StreamInput.hpp"
 #include "backend/runtime/io/StreamOutput.hpp"
-#include "binary_operator/arithmetic/Sub.hpp"
+#include "operation/binary/arithmetic/Sub.hpp"
 #include "error/LogicError.hpp"
 #include "error/StackUnderflow.hpp"
 

@@ -6,6 +6,8 @@
 #include <vector>
 
 #include "Int.hpp"
+#include "operation/ReadOperation.hpp"
+#include "operation/WriteOperation.hpp"
 
 class Value;
 
@@ -25,9 +27,11 @@ public:
 
     bool operator==(const Array& other) const noexcept;
 
+    friend std::ostream& operator<<(std::ostream& out, const Array& other);
+    friend std::istream& operator>>(std::istream& in, Array& other);
+
 private:
     std::shared_ptr<std::vector<Value>> value_;
+    ReadOperation read_operation_;
+    WriteOperation write_operation_;
 };
-
-std::ostream& operator<<(std::ostream& out, const Array& other);
-std::istream& operator>>(std::istream& in, Array& other);

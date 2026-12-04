@@ -1,7 +1,7 @@
 #pragma once
 
 #include "IJsonExpressionParserRegistryFactory.hpp"
-#include "binary_operator/registry/factory/IBinaryOperatorRegistryFactory.hpp"
+#include "operation/binary/registry/factory/IBinaryOperatorRegistryFactory.hpp"
 
 class JsonExpressionParserRegistryFactory final : public IJsonExpressionParserRegistryFactory {
 public:

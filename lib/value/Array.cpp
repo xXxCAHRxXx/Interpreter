@@ -45,8 +45,9 @@ bool Array::operator==(const Array& other) const noexcept {
 std::ostream& operator<<(std::ostream& out, const Array& other) {
     std::string_view separator;
     out << '[';
-    for (const auto& item : other.GetValue()) {
-        out << separator << item;
+    for (const auto& item : other) {
+        out << separator;
+        other.write_operation_.Apply(out, item);
         separator = ", ";
     }
 
@@ -72,7 +73,7 @@ std::istream& operator>>(std::istream& in, Array& other) {
 
     std::vector<Value> result;
     Value item;
-    while (in >> item) {
+    while (other.read_operation_.Apply(in, item)) {
         result.push_back(item);
         in >> std::ws;
         if (in.peek() == ']') {

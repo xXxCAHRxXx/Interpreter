@@ -9,8 +9,8 @@ FetchContent_MakeAvailable(googletest)
 add_executable(interpreter_tests
     value/ValueTests.cpp
 
-    binary_operator/BinaryOperatorTests.cpp
-    binary_operator/BinaryOperatorRegistryTests.cpp
+    operation/binary/BinaryOperatorTests.cpp
+    operation/binary/BinaryOperatorRegistryTests.cpp
 
     frontend/parser/JsonParserTests.cpp
     frontend/parser/JsonParserRegistryTests.cpp

@@ -28,5 +28,5 @@ add_library(parser
 
 target_include_directories(parser PUBLIC ${PROJECT_SOURCE_DIR}/lib)
 target_link_libraries(parser
-	PUBLIC ast value error binary_operator nlohmann_json::nlohmann_json Microsoft.GSL::GSL
+	PUBLIC ast value error operation nlohmann_json::nlohmann_json Microsoft.GSL::GSL
 )

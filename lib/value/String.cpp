@@ -61,11 +61,11 @@ std::strong_ordering String::operator<=>(const String& other) const noexcept {
     return *value_ <=> *other.value_;
 }
 
-std::ostream& operator<<(std::ostream& out, const String& text) {
-    return out << '"' << text.GetValue() << '"';
+std::ostream& operator<<(std::ostream& out, const String& other) {
+    return out << '"' << *other.value_ << '"';
 }
 
-std::istream& operator>>(std::istream& in, String& text) {
+std::istream& operator>>(std::istream& in, String& other) {
     in >> std::ws;
     if (in.peek() != '"') {
         in.setstate(std::ios::failbit);
@@ -79,7 +79,7 @@ std::istream& operator>>(std::istream& in, String& text) {
     while (std::getline(in, part, '"') && !in.eof()) {
         result += part;
         if (in.peek() != '"') {
-            text = String(std::move(result));
+            other = String(std::move(result));
 
             return in;
         }

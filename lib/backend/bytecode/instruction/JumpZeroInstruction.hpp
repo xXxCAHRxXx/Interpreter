@@ -2,6 +2,7 @@
 
 #include "IInstruction.hpp"
 #include "Label.hpp"
+#include "operation/ToBoolOperation.hpp"
 
 class JumpZeroInstruction final : public IInstruction {
 public:
@@ -11,4 +12,5 @@ public:
 
 private:
     Label label_;
+    ToBoolOperation to_bool_operation_;
 };
