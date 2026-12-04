@@ -4,7 +4,6 @@
 
 class DivisionByZero final : public RuntimeError {
 public:
-    DivisionByZero()
-    : RuntimeError("division by zero")
-    { }
+	DivisionByZero()
+	: RuntimeError("division by zero") { }
 };

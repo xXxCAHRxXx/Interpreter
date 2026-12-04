@@ -4,9 +4,9 @@
 #include <utility>
 
 #include "backend/bytecode/compiler/Compiler.hpp"
+#include "backend/bytecode/machine/Machine.hpp"
 #include "backend/runtime/environment/Environment.hpp"
 #include "interpreter/BytecodeInterpreter.hpp"
-#include "backend/bytecode/machine/Machine.hpp"
 
 BytecodeInterpreterFactory::BytecodeInterpreterFactory(IParserPtr parser, IInputPtr input, IOutputPtr output)
 : parser_(std::move(parser))
@@ -14,8 +14,8 @@ BytecodeInterpreterFactory::BytecodeInterpreterFactory(IParserPtr parser, IInput
 , output_(std::move(output)) { }
 
 IInterpreterPtr BytecodeInterpreterFactory::Create() const {
-    auto values = std::make_shared<Environment>();
-    auto machine = std::make_shared<Machine>(values, input_, output_);
+	auto values = std::make_shared<Environment>();
+	auto machine = std::make_shared<Machine>(values, input_, output_);
 
-    return std::make_shared<BytecodeInterpreter>(parser_, std::make_shared<Compiler>(), machine);
+	return std::make_shared<BytecodeInterpreter>(parser_, std::make_shared<Compiler>(), machine);
 }

@@ -5,8 +5,8 @@
 
 class SetInstruction final : public IInstruction {
 public:
-    void Execute(IExecutionContext& context) const override;
+	void Execute(IExecutionContext& context) const override;
 
 private:
-    ElemAssignOperation operation_;
+	ElemAssignOperation operation_;
 };

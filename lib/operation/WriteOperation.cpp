@@ -6,9 +6,9 @@
 #include "value/Value.hpp"
 
 std::ostream& WriteOperation::Apply(std::ostream& out, const Value& value) const {
-    std::visit(Rules(out), value);
+	std::visit(Rules(out), value);
 
-    return out;
+	return out;
 }
 
 WriteOperation::Rules::Rules(std::ostream& out)
@@ -16,5 +16,5 @@ WriteOperation::Rules::Rules(std::ostream& out)
 
 template <typename Kind>
 void WriteOperation::Rules::operator()(const Kind& value) const {
-    out_ << value;
+	out_ << value;
 }

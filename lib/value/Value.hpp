@@ -8,5 +8,5 @@
 
 class Value final : public std::variant<Int, String, Array> {
 public:
-    using variant::variant;
+	using variant::variant;
 };

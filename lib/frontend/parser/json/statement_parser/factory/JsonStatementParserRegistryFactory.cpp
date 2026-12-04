@@ -13,17 +13,17 @@
 #include "frontend/parser/json/statement_parser/WriteParser.hpp"
 
 JsonStatementParserRegistry JsonStatementParserRegistryFactory::Create() const {
-    JsonStatementParserRegistry::Builder builder;
+	JsonStatementParserRegistry::Builder builder;
 
-    builder.Add("skip", std::make_shared<SkipParser>())
-        .Add("assn", std::make_shared<VarAssignParser>())
-        .Add("set", std::make_shared<ElemAssignParser>())
-        .Add("read", std::make_shared<ReadParser>())
-        .Add("write", std::make_shared<WriteParser>())
-        .Add("if", std::make_shared<IfParser>())
-        .Add("while", std::make_shared<WhileParser>())
-        .Add("do", std::make_shared<DoWhileParser>())
-        .Add("seq", std::make_shared<SeqParser>());
+	builder.Add("skip", std::make_shared<SkipParser>())
+	    .Add("assn", std::make_shared<VarAssignParser>())
+	    .Add("set", std::make_shared<ElemAssignParser>())
+	    .Add("read", std::make_shared<ReadParser>())
+	    .Add("write", std::make_shared<WriteParser>())
+	    .Add("if", std::make_shared<IfParser>())
+	    .Add("while", std::make_shared<WhileParser>())
+	    .Add("do", std::make_shared<DoWhileParser>())
+	    .Add("seq", std::make_shared<SeqParser>());
 
-    return builder.Build();
+	return builder.Build();
 }

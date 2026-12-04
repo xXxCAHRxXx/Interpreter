@@ -5,16 +5,16 @@
 
 class ElemAssign final : public IStmt {
 public:
-    ElemAssign(IExprPtr container, IExprPtr index, IExprPtr value);
+	ElemAssign(IExprPtr container, IExprPtr index, IExprPtr value);
 
-    IExprPtr GetContainer() const noexcept;
-    IExprPtr GetIndex() const noexcept;
-    IExprPtr GetValue() const noexcept;
+	IExprPtr GetContainer() const noexcept;
+	IExprPtr GetIndex() const noexcept;
+	IExprPtr GetValue() const noexcept;
 
-    void Accept(IStmtVisitor& visitor) const override;
+	void Accept(IStmtVisitor& visitor) const override;
 
 private:
-    IExprPtr container_;
-    IExprPtr index_;
-    IExprPtr value_;
+	IExprPtr container_;
+	IExprPtr index_;
+	IExprPtr value_;
 };

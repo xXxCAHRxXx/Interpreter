@@ -15,15 +15,15 @@ JsonExpressionParserRegistryFactory::JsonExpressionParserRegistryFactory(IBinary
 : operators_(std::move(operators)) { }
 
 JsonExpressionParserRegistry JsonExpressionParserRegistryFactory::Create() const {
-    JsonExpressionParserRegistry::Builder builder;
+	JsonExpressionParserRegistry::Builder builder;
 
-    builder.Add("var", std::make_shared<VarParser>())
-        .Add("const", std::make_shared<IntLiteralParser>())
-        .Add("string", std::make_shared<StringLiteralParser>())
-        .Add("array", std::make_shared<ArrayLiteralParser>())
-        .Add("binop", std::make_shared<BinOpParser>(operators_->Create()))
-        .Add("elem", std::make_shared<ElemParser>())
-        .Add("length", std::make_shared<LengthParser>());
+	builder.Add("var", std::make_shared<VarParser>())
+	    .Add("const", std::make_shared<IntLiteralParser>())
+	    .Add("string", std::make_shared<StringLiteralParser>())
+	    .Add("array", std::make_shared<ArrayLiteralParser>())
+	    .Add("binop", std::make_shared<BinOpParser>(operators_->Create()))
+	    .Add("elem", std::make_shared<ElemParser>())
+	    .Add("length", std::make_shared<LengthParser>());
 
-    return builder.Build();
+	return builder.Build();
 }

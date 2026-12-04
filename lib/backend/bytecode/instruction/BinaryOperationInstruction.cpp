@@ -6,8 +6,8 @@ BinaryOperationInstruction::BinaryOperationInstruction(IBinaryOperatorPtr op)
 : operator_(std::move(op)) { }
 
 void BinaryOperationInstruction::Execute(IExecutionContext& context) const {
-    const Value rhs = context.PopFromStack();
-    const Value lhs = context.PopFromStack();
+	const Value rhs = context.PopFromStack();
+	const Value lhs = context.PopFromStack();
 
-    context.PushToStack(operator_->Apply(lhs, rhs));
+	context.PushToStack(operator_->Apply(lhs, rhs));
 }

@@ -7,10 +7,10 @@
 #include "frontend/parser/json/JsonUtils.hpp"
 
 IExprPtr IntLiteralParser::Parse(const JsonParser&, const nlohmann::json& node) const {
-    const nlohmann::json& literal = GetField(node, "const");
-    if (!literal.is_number_integer()) {
-        throw SyntaxError("constant must be an integer");
-    }
+	const nlohmann::json& literal = GetField(node, "const");
+	if (!literal.is_number_integer()) {
+		throw SyntaxError("constant must be an integer");
+	}
 
-    return std::make_shared<IntLiteral>(literal.get<std::int32_t>());
+	return std::make_shared<IntLiteral>(literal.get<std::int32_t>());
 }

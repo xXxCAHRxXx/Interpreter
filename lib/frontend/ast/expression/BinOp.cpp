@@ -9,17 +9,17 @@ BinOp::BinOp(IBinaryOperatorPtr op, IExprPtr lhs, IExprPtr rhs)
 , rhs_(std::move(rhs)) { }
 
 IBinaryOperatorPtr BinOp::GetOperator() const noexcept {
-    return op_;
+	return op_;
 }
 
 IExprPtr BinOp::GetLhs() const noexcept {
-    return lhs_;
+	return lhs_;
 }
 
 IExprPtr BinOp::GetRhs() const noexcept {
-    return rhs_;
+	return rhs_;
 }
 
 void BinOp::Accept(IExprVisitor& visitor) const {
-    visitor.Visit(*this);
+	visitor.Visit(*this);
 }

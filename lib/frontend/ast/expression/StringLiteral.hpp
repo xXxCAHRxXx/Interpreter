@@ -6,12 +6,12 @@
 
 class StringLiteral final : public IExpr {
 public:
-    StringLiteral(std::string value);
+	StringLiteral(std::string value);
 
-    const std::string& GetValue() const noexcept;
+	const std::string& GetValue() const noexcept;
 
-    void Accept(IExprVisitor& visitor) const override;
+	void Accept(IExprVisitor& visitor) const override;
 
 private:
-    std::string value_;
+	std::string value_;
 };

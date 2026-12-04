@@ -6,14 +6,14 @@
 template <class Operator>
 class Negated final : public IBinaryOperator {
 public:
-    Value Apply(const Value& lhs, const Value& rhs) const override;
+	Value Apply(const Value& lhs, const Value& rhs) const override;
 
 private:
-    Operator operator_;
-    ToBoolOperation to_bool_operation_;
+	Operator operator_;
+	ToBoolOperation to_bool_operation_;
 };
 
 template <class Operator>
 Value Negated<Operator>::Apply(const Value& lhs, const Value& rhs) const {
-    return Int(!to_bool_operation_.Apply(operator_.Apply(lhs, rhs)));
+	return Int(!to_bool_operation_.Apply(operator_.Apply(lhs, rhs)));
 }

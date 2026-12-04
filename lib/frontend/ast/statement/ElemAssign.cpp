@@ -10,17 +10,17 @@ ElemAssign::ElemAssign(IExprPtr container, IExprPtr index, IExprPtr value)
 , value_(std::move(value)) { }
 
 IExprPtr ElemAssign::GetContainer() const noexcept {
-    return container_;
+	return container_;
 }
 
 IExprPtr ElemAssign::GetIndex() const noexcept {
-    return index_;
+	return index_;
 }
 
 IExprPtr ElemAssign::GetValue() const noexcept {
-    return value_;
+	return value_;
 }
 
 void ElemAssign::Accept(IStmtVisitor& visitor) const {
-    visitor.Visit(*this);
+	visitor.Visit(*this);
 }

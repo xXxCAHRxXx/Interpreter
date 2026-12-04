@@ -7,30 +7,30 @@
 
 JsonExpressionParserRegistry::Builder& JsonExpressionParserRegistry::Builder::Add(std::string_view key,
                                                                                   IJsonExpressionParserPtr parser) {
-    bool inserted = parsers_.emplace(std::string(key), std::move(parser)).second;
+	bool inserted = parsers_.emplace(std::string(key), std::move(parser)).second;
 
-    if (!inserted) {
-        throw LogicError("JsonExpressionParserRegistry::Builder::Add: duplicate key " + std::string(key));
-    }
+	if (!inserted) {
+		throw LogicError("JsonExpressionParserRegistry::Builder::Add: duplicate key " + std::string(key));
+	}
 
-    return *this;
+	return *this;
 }
 
 JsonExpressionParserRegistry JsonExpressionParserRegistry::Builder::Build() {
-    return JsonExpressionParserRegistry(std::move(parsers_));
+	return JsonExpressionParserRegistry(std::move(parsers_));
 }
 
 IExprPtr JsonExpressionParserRegistry::Parse(const JsonParser& parser, const nlohmann::json& node) const {
-    if (node.is_object()) {
-        for (const auto& [key, _] : node.items()) {
-            auto entry = parsers_.find(key);
-            if (entry != parsers_.end()) {
-                return entry->second->Parse(parser, node);
-            }
-        }
-    }
+	if (node.is_object()) {
+		for (const auto& [key, _] : node.items()) {
+			auto entry = parsers_.find(key);
+			if (entry != parsers_.end()) {
+				return entry->second->Parse(parser, node);
+			}
+		}
+	}
 
-    throw SyntaxError("unknown expression node: " + node.dump());
+	throw SyntaxError("unknown expression node: " + node.dump());
 }
 
 JsonExpressionParserRegistry::JsonExpressionParserRegistry(

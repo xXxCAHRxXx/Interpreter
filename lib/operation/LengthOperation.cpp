@@ -5,18 +5,18 @@
 #include "error/TypeMismatch.hpp"
 
 Int LengthOperation::Apply(const Value& container) const {
-    return std::visit(Rules(), container);
+	return std::visit(Rules(), container);
 }
 
 Int LengthOperation::Rules::operator()(const String& container) const {
-    return container.Size();
+	return container.Size();
 }
 
 Int LengthOperation::Rules::operator()(const Array& container) const {
-    return container.Size();
+	return container.Size();
 }
 
 template <typename Container>
 Int LengthOperation::Rules::operator()(const Container&) const {
-    throw TypeMismatch("length is applied to incompatible operand type");
+	throw TypeMismatch("length is applied to incompatible operand type");
 }

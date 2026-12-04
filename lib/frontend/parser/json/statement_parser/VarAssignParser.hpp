@@ -4,5 +4,5 @@
 
 class VarAssignParser final : public IJsonStatementParser {
 public:
-    IStmtPtr Parse(const JsonParser& parser, const nlohmann::json& node) const override;
+	IStmtPtr Parse(const JsonParser& parser, const nlohmann::json& node) const override;
 };

@@ -22,58 +22,58 @@ StatementExecutor::StatementExecutor(IValueStorePtr values,
 , output_(std::move(output)) { }
 
 void StatementExecutor::Execute(IStmtPtr statement) {
-    statement->Accept(*this);
+	statement->Accept(*this);
 }
 
 void StatementExecutor::Visit(const Skip&) { }
 
 void StatementExecutor::Visit(const VarAssign& node) {
-    values_->Set(node.GetName(), evaluate(node.GetValue()));
+	values_->Set(node.GetName(), evaluate(node.GetValue()));
 }
 
 void StatementExecutor::Visit(const ElemAssign& node) {
-    Value container = evaluate(node.GetContainer());
-    Value index = evaluate(node.GetIndex());
-    Value value = evaluate(node.GetValue());
-    elem_assign_operation_.Apply(container, index, value);
+	Value container = evaluate(node.GetContainer());
+	Value index = evaluate(node.GetIndex());
+	Value value = evaluate(node.GetValue());
+	elem_assign_operation_.Apply(container, index, value);
 }
 
 void StatementExecutor::Visit(const Read& node) {
-    values_->Set(node.GetName(), input_->Read());
+	values_->Set(node.GetName(), input_->Read());
 }
 
 void StatementExecutor::Visit(const Write& node) {
-    output_->Write(evaluate(node.GetExpr()));
+	output_->Write(evaluate(node.GetExpr()));
 }
 
 void StatementExecutor::Visit(const If& node) {
-    if (to_bool_operation_.Apply(evaluate(node.GetCond()))) {
-        Execute(node.GetThenBranch());
-    } else {
-        Execute(node.GetElseBranch());
-    }
+	if (to_bool_operation_.Apply(evaluate(node.GetCond()))) {
+		Execute(node.GetThenBranch());
+	} else {
+		Execute(node.GetElseBranch());
+	}
 }
 
 void StatementExecutor::Visit(const While& node) {
-    while (to_bool_operation_.Apply(evaluate(node.GetCond()))) {
-        Execute(node.GetBody());
-    }
+	while (to_bool_operation_.Apply(evaluate(node.GetCond()))) {
+		Execute(node.GetBody());
+	}
 }
 
 void StatementExecutor::Visit(const DoWhile& node) {
-    do {
-        Execute(node.GetBody());
-    } while (to_bool_operation_.Apply(evaluate(node.GetCond())));
+	do {
+		Execute(node.GetBody());
+	} while (to_bool_operation_.Apply(evaluate(node.GetCond())));
 }
 
 void StatementExecutor::Visit(const Block& node) {
-    for (const auto& statement : node.GetStatements()) {
-        Execute(statement);
-    }
+	for (const auto& statement : node.GetStatements()) {
+		Execute(statement);
+	}
 }
 
 Value StatementExecutor::evaluate(IExprPtr expr) const {
-    IExpressionEvaluatorPtr evaluator = evaluator_factory_->Create(values_);
+	IExpressionEvaluatorPtr evaluator = evaluator_factory_->Create(values_);
 
-    return evaluator->Evaluate(expr);
+	return evaluator->Evaluate(expr);
 }

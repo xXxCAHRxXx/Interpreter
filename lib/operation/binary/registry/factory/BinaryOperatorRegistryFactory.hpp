@@ -4,5 +4,5 @@
 
 class BinaryOperatorRegistryFactory final : public IBinaryOperatorRegistryFactory {
 public:
-    BinaryOperatorRegistry Create() const override;
+	BinaryOperatorRegistry Create() const override;
 };

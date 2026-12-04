@@ -5,10 +5,10 @@
 
 class BinaryOperationInstruction final : public IInstruction {
 public:
-    BinaryOperationInstruction(IBinaryOperatorPtr op);
+	BinaryOperationInstruction(IBinaryOperatorPtr op);
 
-    void Execute(IExecutionContext& context) const override;
+	void Execute(IExecutionContext& context) const override;
 
 private:
-    IBinaryOperatorPtr operator_;
+	IBinaryOperatorPtr operator_;
 };

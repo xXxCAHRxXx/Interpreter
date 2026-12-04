@@ -9,6 +9,5 @@
 class IndexOutOfBounds final : public RuntimeError {
 public:
 	IndexOutOfBounds(int32_t index, std::size_t size)
-	: RuntimeError("index " + std::to_string(index) + " is out of bounds [0, " + std::to_string(size) + ")")
-	{ }
+	: RuntimeError("index " + std::to_string(index) + " is out of bounds [0, " + std::to_string(size) + ")") { }
 };

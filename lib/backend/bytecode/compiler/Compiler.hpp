@@ -27,31 +27,31 @@
 
 class Compiler final : public ICompiler, public IExprVisitor, public IStmtVisitor {
 public:
-    Compiler();
+	Compiler();
 
-    ProgramPtr Compile(IStmtPtr statement) override;
+	ProgramPtr Compile(IStmtPtr statement) override;
 
-    void Visit(const Var& node) override;
-    void Visit(const Elem& node) override;
-    void Visit(const IntLiteral& node) override;
-    void Visit(const StringLiteral& node) override;
-    void Visit(const ArrayLiteral& node) override;
-    void Visit(const BinOp& node) override;
-    void Visit(const Length& node) override;
+	void Visit(const Var& node) override;
+	void Visit(const Elem& node) override;
+	void Visit(const IntLiteral& node) override;
+	void Visit(const StringLiteral& node) override;
+	void Visit(const ArrayLiteral& node) override;
+	void Visit(const BinOp& node) override;
+	void Visit(const Length& node) override;
 
-    void Visit(const Skip& node) override;
-    void Visit(const VarAssign& node) override;
-    void Visit(const ElemAssign& node) override;
-    void Visit(const Read& node) override;
-    void Visit(const Write& node) override;
-    void Visit(const If& node) override;
-    void Visit(const While& node) override;
-    void Visit(const DoWhile& node) override;
-    void Visit(const Block& node) override;
+	void Visit(const Skip& node) override;
+	void Visit(const VarAssign& node) override;
+	void Visit(const ElemAssign& node) override;
+	void Visit(const Read& node) override;
+	void Visit(const Write& node) override;
+	void Visit(const If& node) override;
+	void Visit(const While& node) override;
+	void Visit(const DoWhile& node) override;
+	void Visit(const Block& node) override;
 
 private:
-    Label NewLabel();
+	Label NewLabel();
 
-    Program::Builder builder_;
-    std::size_t label_count_;
+	Program::Builder builder_;
+	std::size_t label_count_;
 };

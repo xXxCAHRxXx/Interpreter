@@ -7,11 +7,11 @@
 
 class StreamInput final : public IInput {
 public:
-    StreamInput(std::istream& in);
+	StreamInput(std::istream& in);
 
-    Value Read() override;
+	Value Read() override;
 
 private:
-    std::istream& in_;
-    ReadOperation read_operation_;
+	std::istream& in_;
+	ReadOperation read_operation_;
 };

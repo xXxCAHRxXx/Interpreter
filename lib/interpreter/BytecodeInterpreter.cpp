@@ -8,8 +8,8 @@ BytecodeInterpreter::BytecodeInterpreter(IParserPtr parser, ICompilerPtr compile
 , machine_(std::move(machine)) { }
 
 void BytecodeInterpreter::Run(std::istream& program) const {
-    IStmtPtr tree = parser_->Parse(program);
-    ProgramPtr bytecode = compiler_->Compile(tree);
+	IStmtPtr tree = parser_->Parse(program);
+	ProgramPtr bytecode = compiler_->Compile(tree);
 
-    machine_->Execute(bytecode);
+	machine_->Execute(bytecode);
 }

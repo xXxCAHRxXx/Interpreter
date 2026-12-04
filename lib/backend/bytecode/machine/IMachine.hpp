@@ -8,15 +8,15 @@
 
 class IMachine {
 public:
-    IMachine(const IMachine&) = delete;
-    IMachine& operator=(const IMachine&) = delete;
+	IMachine(const IMachine&) = delete;
+	IMachine& operator=(const IMachine&) = delete;
 
-    virtual void Execute(ProgramPtr program) const = 0;
+	virtual void Execute(ProgramPtr program) const = 0;
 
-    virtual ~IMachine() = default;
+	virtual ~IMachine() = default;
 
 protected:
-    IMachine() = default;
+	IMachine() = default;
 };
 
 using IMachinePtr = gsl::not_null<std::shared_ptr<IMachine>>;

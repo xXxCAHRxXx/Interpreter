@@ -4,12 +4,12 @@
 
 class Length final : public IExpr {
 public:
-    Length(IExprPtr expr);
+	Length(IExprPtr expr);
 
-    IExprPtr GetExpr() const noexcept;
+	IExprPtr GetExpr() const noexcept;
 
-    void Accept(IExprVisitor& visitor) const override;
+	void Accept(IExprVisitor& visitor) const override;
 
 private:
-    IExprPtr expr_;
+	IExprPtr expr_;
 };

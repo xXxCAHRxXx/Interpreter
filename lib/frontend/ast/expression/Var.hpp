@@ -6,12 +6,12 @@
 
 class Var final : public IExpr {
 public:
-    explicit Var(std::string name);
+	Var(std::string name);
 
-    const std::string& GetName() const noexcept;
+	const std::string& GetName() const noexcept;
 
-    void Accept(IExprVisitor& visitor) const override;
+	void Accept(IExprVisitor& visitor) const override;
 
 private:
-    std::string name_;
+	std::string name_;
 };

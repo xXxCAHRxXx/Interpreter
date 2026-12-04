@@ -6,5 +6,5 @@ ConstantInstruction::ConstantInstruction(std::int32_t value)
 : value_(value) { }
 
 void ConstantInstruction::Execute(IExecutionContext& context) const {
-    context.PushToStack(Int(value_));
+	context.PushToStack(Int(value_));
 }

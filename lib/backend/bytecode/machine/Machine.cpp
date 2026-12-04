@@ -10,9 +10,9 @@ Machine::Machine(IValueStorePtr variables, IInputPtr input, IOutputPtr output)
 , output_(std::move(output)) { }
 
 void Machine::Execute(ProgramPtr program) const {
-    ExecutionContext context(std::move(program), variables_, input_, output_);
+	ExecutionContext context(std::move(program), variables_, input_, output_);
 
-    while (context.HasNext()) {
-        context.Next()->Execute(context);
-    }
+	while (context.HasNext()) {
+		context.Next()->Execute(context);
+	}
 }

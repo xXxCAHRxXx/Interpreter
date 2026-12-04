@@ -4,5 +4,5 @@
 
 class StringLiteralParser final : public IJsonExpressionParser {
 public:
-    IExprPtr Parse(const JsonParser& parser, const nlohmann::json& node) const override;
+	IExprPtr Parse(const JsonParser& parser, const nlohmann::json& node) const override;
 };

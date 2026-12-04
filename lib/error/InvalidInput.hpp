@@ -4,7 +4,6 @@
 
 class InvalidInput final : public RuntimeError {
 public:
-    InvalidInput()
-    : RuntimeError("read: invalid or missing input")
-    { }
+	InvalidInput()
+	: RuntimeError("read: invalid or missing input") { }
 };

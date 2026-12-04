@@ -7,11 +7,11 @@
 
 class StreamOutput final : public IOutput {
 public:
-    StreamOutput(std::ostream& out);
+	StreamOutput(std::ostream& out);
 
-    void Write(const Value& value) override;
+	void Write(const Value& value) override;
 
 private:
-    std::ostream& out_;
-    WriteOperation write_operation_;
+	std::ostream& out_;
+	WriteOperation write_operation_;
 };

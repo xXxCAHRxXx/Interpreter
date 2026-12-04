@@ -5,12 +5,12 @@
 
 class Write final : public IStmt {
 public:
-    explicit Write(IExprPtr expr);
+	Write(IExprPtr expr);
 
-    IExprPtr GetExpr() const noexcept;
+	IExprPtr GetExpr() const noexcept;
 
-    void Accept(IStmtVisitor& visitor) const override;
+	void Accept(IStmtVisitor& visitor) const override;
 
 private:
-    IExprPtr expr_;
+	IExprPtr expr_;
 };

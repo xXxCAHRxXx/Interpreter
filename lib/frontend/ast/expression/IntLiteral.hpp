@@ -6,12 +6,12 @@
 
 class IntLiteral final : public IExpr {
 public:
-    IntLiteral(std::int32_t value);
+	IntLiteral(std::int32_t value);
 
-    std::int32_t GetValue() const noexcept;
+	std::int32_t GetValue() const noexcept;
 
-    void Accept(IExprVisitor& visitor) const override;
+	void Accept(IExprVisitor& visitor) const override;
 
 private:
-    std::int32_t value_;
+	std::int32_t value_;
 };

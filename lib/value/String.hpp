@@ -10,37 +10,37 @@
 
 class String final {
 public:
-    class Reference final {
-    public:
-        Reference(std::shared_ptr<std::string> value, std::size_t pos);
+	class Reference final {
+	public:
+		Reference(std::shared_ptr<std::string> value, std::size_t pos);
 
-        Reference& operator=(const Int& code);
-        Reference& operator=(const Reference& other) = delete;
+		Reference& operator=(const Int& code);
+		Reference& operator=(const Reference& other) = delete;
 
-        explicit operator Int() const;
+		explicit operator Int() const;
 
-    private:
-        std::shared_ptr<std::string> value_;
-        std::size_t pos_;
-    };
+	private:
+		std::shared_ptr<std::string> value_;
+		std::size_t pos_;
+	};
 
-    String();
-    String(std::string value);
+	String();
+	String(std::string value);
 
-    Reference operator[](const Int& index) const;
+	Reference operator[](const Int& index) const;
 
-    std::size_t Size() const noexcept;
+	std::size_t Size() const noexcept;
 
-    const std::string& GetValue() const noexcept;
+	const std::string& GetValue() const noexcept;
 
-    String operator+(const String& other) const;
+	String operator+(const String& other) const;
 
-    bool operator==(const String& other) const noexcept;
-    std::strong_ordering operator<=>(const String& other) const noexcept;
+	bool operator==(const String& other) const noexcept;
+	std::strong_ordering operator<=>(const String& other) const noexcept;
 
-    friend std::ostream& operator<<(std::ostream& out, const String& other);
-    friend std::istream& operator>>(std::istream& in, String& other);
+	friend std::ostream& operator<<(std::ostream& out, const String& other);
+	friend std::istream& operator>>(std::istream& in, String& other);
 
 private:
-    std::shared_ptr<std::string> value_;
+	std::shared_ptr<std::string> value_;
 };

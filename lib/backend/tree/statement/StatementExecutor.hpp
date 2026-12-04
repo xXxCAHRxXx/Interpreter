@@ -14,30 +14,30 @@
 
 class StatementExecutor final : public IStmtVisitor, public IStatementExecutor {
 public:
-    StatementExecutor(IValueStorePtr values,
-                      IExpressionEvaluatorFactoryPtr evaluator_factory,
-                      IInputPtr input,
-                      IOutputPtr output);
+	StatementExecutor(IValueStorePtr values,
+	                  IExpressionEvaluatorFactoryPtr evaluator_factory,
+	                  IInputPtr input,
+	                  IOutputPtr output);
 
-    void Execute(IStmtPtr statement) override;
+	void Execute(IStmtPtr statement) override;
 
-    void Visit(const Skip& node) override;
-    void Visit(const VarAssign& node) override;
-    void Visit(const ElemAssign& node) override;
-    void Visit(const Read& node) override;
-    void Visit(const Write& node) override;
-    void Visit(const If& node) override;
-    void Visit(const While& node) override;
-    void Visit(const DoWhile& node) override;
-    void Visit(const Block& node) override;
+	void Visit(const Skip& node) override;
+	void Visit(const VarAssign& node) override;
+	void Visit(const ElemAssign& node) override;
+	void Visit(const Read& node) override;
+	void Visit(const Write& node) override;
+	void Visit(const If& node) override;
+	void Visit(const While& node) override;
+	void Visit(const DoWhile& node) override;
+	void Visit(const Block& node) override;
 
 private:
-    Value evaluate(IExprPtr expr) const;
+	Value evaluate(IExprPtr expr) const;
 
-    IValueStorePtr values_;
-    IExpressionEvaluatorFactoryPtr evaluator_factory_;
-    IInputPtr input_;
-    IOutputPtr output_;
-    ElemAssignOperation elem_assign_operation_;
-    ToBoolOperation to_bool_operation_;
+	IValueStorePtr values_;
+	IExpressionEvaluatorFactoryPtr evaluator_factory_;
+	IInputPtr input_;
+	IOutputPtr output_;
+	ElemAssignOperation elem_assign_operation_;
+	ToBoolOperation to_bool_operation_;
 };

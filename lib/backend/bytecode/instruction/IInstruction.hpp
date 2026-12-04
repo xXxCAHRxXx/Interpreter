@@ -8,15 +8,15 @@
 
 class IInstruction {
 public:
-    IInstruction(const IInstruction&) = delete;
-    IInstruction& operator=(const IInstruction&) = delete;
+	IInstruction(const IInstruction&) = delete;
+	IInstruction& operator=(const IInstruction&) = delete;
 
-    virtual void Execute(IExecutionContext& context) const = 0;
+	virtual void Execute(IExecutionContext& context) const = 0;
 
-    virtual ~IInstruction() = default;
+	virtual ~IInstruction() = default;
 
 protected:
-    IInstruction() = default;
+	IInstruction() = default;
 };
 
 using IInstructionPtr = gsl::not_null<std::shared_ptr<IInstruction>>;

@@ -5,8 +5,8 @@
 
 class LengthInstruction final : public IInstruction {
 public:
-    void Execute(IExecutionContext& context) const override;
+	void Execute(IExecutionContext& context) const override;
 
 private:
-    LengthOperation operation_;
+	LengthOperation operation_;
 };

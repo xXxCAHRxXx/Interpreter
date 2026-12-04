@@ -1,5 +1,5 @@
 #include "ReadInstruction.hpp"
 
 void ReadInstruction::Execute(IExecutionContext& context) const {
-    context.PushToStack(context.ReadInput());
+	context.PushToStack(context.ReadInput());
 }

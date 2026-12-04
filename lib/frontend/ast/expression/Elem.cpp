@@ -9,13 +9,13 @@ Elem::Elem(IExprPtr container, IExprPtr index)
 , index_(std::move(index)) { }
 
 IExprPtr Elem::GetContainer() const noexcept {
-    return container_;
+	return container_;
 }
 
 IExprPtr Elem::GetIndex() const noexcept {
-    return index_;
+	return index_;
 }
 
 void Elem::Accept(IExprVisitor& visitor) const {
-    visitor.Visit(*this);
+	visitor.Visit(*this);
 }

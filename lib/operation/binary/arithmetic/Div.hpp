@@ -4,5 +4,5 @@
 
 class Div final : public IBinaryOperator {
 public:
-    Value Apply(const Value& lhs, const Value& rhs) const override;
+	Value Apply(const Value& lhs, const Value& rhs) const override;
 };

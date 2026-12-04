@@ -10,21 +10,21 @@
 
 class ExpressionEvaluator final : public IExprVisitor, public IExpressionEvaluator {
 public:
-    ExpressionEvaluator(IValueReaderPtr values);
+	ExpressionEvaluator(IValueReaderPtr values);
 
-    Value Evaluate(IExprPtr expr) override;
+	Value Evaluate(IExprPtr expr) override;
 
-    void Visit(const Var& node) override;
-    void Visit(const Elem& node) override;
-    void Visit(const IntLiteral& node) override;
-    void Visit(const StringLiteral& node) override;
-    void Visit(const ArrayLiteral& node) override;
-    void Visit(const BinOp& node) override;
-    void Visit(const Length& node) override;
+	void Visit(const Var& node) override;
+	void Visit(const Elem& node) override;
+	void Visit(const IntLiteral& node) override;
+	void Visit(const StringLiteral& node) override;
+	void Visit(const ArrayLiteral& node) override;
+	void Visit(const BinOp& node) override;
+	void Visit(const Length& node) override;
 
 private:
-    IValueReaderPtr values_;
-    ElemOperation elem_operation_;
-    LengthOperation length_operation_;
-    Value result_;
+	IValueReaderPtr values_;
+	ElemOperation elem_operation_;
+	LengthOperation length_operation_;
+	Value result_;
 };

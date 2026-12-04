@@ -6,12 +6,12 @@
 
 class ArrayLiteral final : public IExpr {
 public:
-    ArrayLiteral(std::vector<IExprPtr> elements);
+	ArrayLiteral(std::vector<IExprPtr> elements);
 
-    const std::vector<IExprPtr>& GetElements() const noexcept;
+	const std::vector<IExprPtr>& GetElements() const noexcept;
 
-    void Accept(IExprVisitor& visitor) const override;
+	void Accept(IExprVisitor& visitor) const override;
 
 private:
-    std::vector<IExprPtr> elements_;
+	std::vector<IExprPtr> elements_;
 };

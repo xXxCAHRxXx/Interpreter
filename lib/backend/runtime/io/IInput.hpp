@@ -6,15 +6,15 @@
 
 class IInput {
 public:
-    IInput(const IInput&) = delete;
-    IInput& operator=(const IInput&) = delete;
+	IInput(const IInput&) = delete;
+	IInput& operator=(const IInput&) = delete;
 
-    virtual Value Read() = 0;
+	virtual Value Read() = 0;
 
-    virtual ~IInput() = default;
+	virtual ~IInput() = default;
 
 protected:
-    IInput() = default;
+	IInput() = default;
 };
 
 using IInputPtr = gsl::not_null<std::shared_ptr<IInput>>;

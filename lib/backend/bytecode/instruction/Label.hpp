@@ -4,10 +4,10 @@
 
 class Label final {
 public:
-    Label(std::string name);
+	Label(std::string name);
 
-    const std::string& GetName() const noexcept;
+	const std::string& GetName() const noexcept;
 
 private:
-    std::string name_;
+	std::string name_;
 };
