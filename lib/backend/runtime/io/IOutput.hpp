@@ -6,15 +6,15 @@
 
 class IOutput {
 public:
-    IOutput(const IOutput&) = delete;
-    IOutput& operator=(const IOutput&) = delete;
+	IOutput(const IOutput&) = delete;
+	IOutput& operator=(const IOutput&) = delete;
 
-    virtual void Write(const Value& value) = 0;
+	virtual void Write(const Value& value) = 0;
 
-    virtual ~IOutput() = default;
+	virtual ~IOutput() = default;
 
 protected:
-    IOutput() = default;
+	IOutput() = default;
 };
 
 using IOutputPtr = gsl::not_null<std::shared_ptr<IOutput>>;

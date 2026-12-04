@@ -5,16 +5,16 @@
 
 class If final : public IStmt {
 public:
-    If(IExprPtr cond, IStmtPtr thenBranch, IStmtPtr elseBranch);
+	If(IExprPtr cond, IStmtPtr thenBranch, IStmtPtr elseBranch);
 
-    IExprPtr GetCond() const noexcept;
-    IStmtPtr GetThenBranch() const noexcept;
-    IStmtPtr GetElseBranch() const noexcept;
+	IExprPtr GetCond() const noexcept;
+	IStmtPtr GetThenBranch() const noexcept;
+	IStmtPtr GetElseBranch() const noexcept;
 
-    void Accept(IStmtVisitor& visitor) const override;
+	void Accept(IStmtVisitor& visitor) const override;
 
 private:
-    IExprPtr cond_;
-    IStmtPtr then_;
-    IStmtPtr else_;
+	IExprPtr cond_;
+	IStmtPtr then_;
+	IStmtPtr else_;
 };

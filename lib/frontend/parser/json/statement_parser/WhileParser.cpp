@@ -5,8 +5,8 @@
 #include "frontend/parser/json/JsonUtils.hpp"
 
 IStmtPtr WhileParser::Parse(const JsonParser& parser, const nlohmann::json& node) const {
-    const nlohmann::json& body = GetField(node, "while");
+	const nlohmann::json& body = GetField(node, "while");
 
-    return std::make_shared<While>(parser.ParseExpression(GetField(body, "cond")),
-                                   parser.ParseStatement(GetField(body, "body")));
+	return std::make_shared<While>(parser.ParseExpression(GetField(body, "cond")),
+	                               parser.ParseStatement(GetField(body, "body")));
 }

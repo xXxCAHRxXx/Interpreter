@@ -3,13 +3,15 @@
 #include <iosfwd>
 
 #include "backend/runtime/io/IOutput.hpp"
+#include "operation/WriteOperation.hpp"
 
 class StreamOutput final : public IOutput {
 public:
-    explicit StreamOutput(std::ostream& out);
+	StreamOutput(std::ostream& out);
 
-    void Write(const Value& value) override;
+	void Write(const Value& value) override;
 
 private:
-    std::ostream& out_;
+	std::ostream& out_;
+	WriteOperation write_operation_;
 };

@@ -11,15 +11,15 @@ class JsonParser;
 
 class IJsonStatementParser {
 public:
-    IJsonStatementParser(const IJsonStatementParser&) = delete;
-    IJsonStatementParser& operator=(const IJsonStatementParser&) = delete;
+	IJsonStatementParser(const IJsonStatementParser&) = delete;
+	IJsonStatementParser& operator=(const IJsonStatementParser&) = delete;
 
-    virtual IStmtPtr Parse(const JsonParser& parser, const nlohmann::json& node) const = 0;
+	virtual IStmtPtr Parse(const JsonParser& parser, const nlohmann::json& node) const = 0;
 
-    virtual ~IJsonStatementParser() = default;
+	virtual ~IJsonStatementParser() = default;
 
 protected:
-    IJsonStatementParser() = default;
+	IJsonStatementParser() = default;
 };
 
 using IJsonStatementParserPtr = gsl::not_null<std::shared_ptr<IJsonStatementParser>>;

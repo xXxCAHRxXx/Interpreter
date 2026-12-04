@@ -6,5 +6,5 @@ LoadInstruction::LoadInstruction(std::string name)
 : name_(std::move(name)) { }
 
 void LoadInstruction::Execute(IExecutionContext& context) const {
-    context.PushToStack(context.LoadVariable(name_));
+	context.PushToStack(context.LoadVariable(name_));
 }

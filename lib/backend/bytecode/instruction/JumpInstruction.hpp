@@ -5,10 +5,10 @@
 
 class JumpInstruction final : public IInstruction {
 public:
-    JumpInstruction(Label label);
+	JumpInstruction(Label label);
 
-    void Execute(IExecutionContext& context) const override;
+	void Execute(IExecutionContext& context) const override;
 
 private:
-    Label label_;
+	Label label_;
 };

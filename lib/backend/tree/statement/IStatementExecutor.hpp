@@ -8,15 +8,15 @@
 
 class IStatementExecutor {
 public:
-    IStatementExecutor(const IStatementExecutor&) = delete;
-    IStatementExecutor& operator=(const IStatementExecutor&) = delete;
+	IStatementExecutor(const IStatementExecutor&) = delete;
+	IStatementExecutor& operator=(const IStatementExecutor&) = delete;
 
-    virtual void Execute(IStmtPtr statement) = 0;
+	virtual void Execute(IStmtPtr statement) = 0;
 
-    virtual ~IStatementExecutor() = default;
+	virtual ~IStatementExecutor() = default;
 
 protected:
-    IStatementExecutor() = default;
+	IStatementExecutor() = default;
 };
 
 using IStatementExecutorPtr = gsl::not_null<std::shared_ptr<IStatementExecutor>>;

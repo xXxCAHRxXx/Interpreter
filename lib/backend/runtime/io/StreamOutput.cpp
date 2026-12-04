@@ -6,5 +6,5 @@ StreamOutput::StreamOutput(std::ostream& out)
 : out_(out) { }
 
 void StreamOutput::Write(const Value& value) {
-    out_ << value << '\n';
+	write_operation_.Apply(out_, value) << '\n';
 }

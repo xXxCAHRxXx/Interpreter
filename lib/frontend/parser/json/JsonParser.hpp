@@ -10,14 +10,14 @@
 
 class JsonParser final : public IParser {
 public:
-    JsonParser(JsonStatementParserRegistry statements, JsonExpressionParserRegistry expressions);
+	JsonParser(JsonStatementParserRegistry statements, JsonExpressionParserRegistry expressions);
 
-    IStmtPtr Parse(std::istream& input) const override;
+	IStmtPtr Parse(std::istream& input) const override;
 
-    IStmtPtr ParseStatement(const nlohmann::json& node) const;
-    IExprPtr ParseExpression(const nlohmann::json& node) const;
+	IStmtPtr ParseStatement(const nlohmann::json& node) const;
+	IExprPtr ParseExpression(const nlohmann::json& node) const;
 
 private:
-    JsonStatementParserRegistry statements_;
-    JsonExpressionParserRegistry expressions_;
+	JsonStatementParserRegistry statements_;
+	JsonExpressionParserRegistry expressions_;
 };

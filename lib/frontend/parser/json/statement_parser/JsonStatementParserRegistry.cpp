@@ -7,36 +7,36 @@
 
 JsonStatementParserRegistry::Builder& JsonStatementParserRegistry::Builder::Add(std::string_view key,
                                                                                 IJsonStatementParserPtr parser) {
-    bool inserted = parsers_.emplace(std::string(key), std::move(parser)).second;
-    if (!inserted) {
-        throw LogicError("JsonStatementParserRegistry::Builder::Add: duplicate key " + std::string(key));
-    }
+	bool inserted = parsers_.emplace(std::string(key), std::move(parser)).second;
+	if (!inserted) {
+		throw LogicError("JsonStatementParserRegistry::Builder::Add: duplicate key " + std::string(key));
+	}
 
-    return *this;
+	return *this;
 }
 
 JsonStatementParserRegistry JsonStatementParserRegistry::Builder::Build() {
-    return JsonStatementParserRegistry(std::move(parsers_));
+	return JsonStatementParserRegistry(std::move(parsers_));
 }
 
 IStmtPtr JsonStatementParserRegistry::Parse(const JsonParser& parser, const nlohmann::json& node) const {
-    if (node.is_string()) {
-        auto entry = parsers_.find(node.get<std::string>());
-        if (entry != parsers_.end()) {
-            return entry->second->Parse(parser, node);
-        }
-    }
+	if (node.is_string()) {
+		auto entry = parsers_.find(node.get<std::string>());
+		if (entry != parsers_.end()) {
+			return entry->second->Parse(parser, node);
+		}
+	}
 
-    if (node.is_object()) {
-        for (auto item = node.begin(); item != node.end(); ++item) {
-            auto entry = parsers_.find(item.key());
-            if (entry != parsers_.end()) {
-                return entry->second->Parse(parser, node);
-            }
-        }
-    }
+	if (node.is_object()) {
+		for (const auto& [key, _] : node.items()) {
+			auto entry = parsers_.find(key);
+			if (entry != parsers_.end()) {
+				return entry->second->Parse(parser, node);
+			}
+		}
+	}
 
-    throw SyntaxError("unknown statement node: " + node.dump());
+	throw SyntaxError("unknown statement node: " + node.dump());
 }
 
 JsonStatementParserRegistry::JsonStatementParserRegistry(

@@ -1,14 +1,14 @@
 #pragma once
 
 #include "IJsonExpressionParserRegistryFactory.hpp"
-#include "binary_operator/registry/factory/IBinaryOperatorRegistryFactory.hpp"
+#include "operation/binary/registry/factory/IBinaryOperatorRegistryFactory.hpp"
 
 class JsonExpressionParserRegistryFactory final : public IJsonExpressionParserRegistryFactory {
 public:
-    explicit JsonExpressionParserRegistryFactory(IBinaryOperatorRegistryFactoryPtr operators);
+	JsonExpressionParserRegistryFactory(IBinaryOperatorRegistryFactoryPtr operators);
 
-    JsonExpressionParserRegistry Create() const override;
+	JsonExpressionParserRegistry Create() const override;
 
 private:
-    IBinaryOperatorRegistryFactoryPtr operators_;
+	IBinaryOperatorRegistryFactoryPtr operators_;
 };

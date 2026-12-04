@@ -4,5 +4,5 @@
 
 class JsonStatementParserRegistryFactory final : public IJsonStatementParserRegistryFactory {
 public:
-    JsonStatementParserRegistry Create() const override;
+	JsonStatementParserRegistry Create() const override;
 };

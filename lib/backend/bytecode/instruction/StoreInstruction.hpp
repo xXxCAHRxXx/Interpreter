@@ -6,10 +6,10 @@
 
 class StoreInstruction final : public IInstruction {
 public:
-    StoreInstruction(std::string name);
+	StoreInstruction(std::string name);
 
-    void Execute(IExecutionContext& context) const override;
+	void Execute(IExecutionContext& context) const override;
 
 private:
-    std::string name_;
+	std::string name_;
 };

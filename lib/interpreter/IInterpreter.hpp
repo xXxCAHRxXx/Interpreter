@@ -7,15 +7,15 @@
 
 class IInterpreter {
 public:
-    IInterpreter(const IInterpreter&) = delete;
-    IInterpreter& operator=(const IInterpreter&) = delete;
+	IInterpreter(const IInterpreter&) = delete;
+	IInterpreter& operator=(const IInterpreter&) = delete;
 
-    virtual void Run(std::istream& program) const = 0;
+	virtual void Run(std::istream& program) const = 0;
 
-    virtual ~IInterpreter() = default;
+	virtual ~IInterpreter() = default;
 
 protected:
-    IInterpreter() = default;
+	IInterpreter() = default;
 };
 
 using IInterpreterPtr = gsl::not_null<std::shared_ptr<IInterpreter>>;

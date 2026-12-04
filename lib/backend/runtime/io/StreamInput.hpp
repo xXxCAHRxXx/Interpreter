@@ -3,13 +3,15 @@
 #include <iosfwd>
 
 #include "backend/runtime/io/IInput.hpp"
+#include "operation/ReadOperation.hpp"
 
 class StreamInput final : public IInput {
 public:
-    explicit StreamInput(std::istream& in);
+	StreamInput(std::istream& in);
 
-    Value Read() override;
+	Value Read() override;
 
 private:
-    std::istream& in_;
+	std::istream& in_;
+	ReadOperation read_operation_;
 };

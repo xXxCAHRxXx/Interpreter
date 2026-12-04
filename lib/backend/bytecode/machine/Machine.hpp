@@ -7,12 +7,12 @@
 
 class Machine final : public IMachine {
 public:
-    Machine(IValueStorePtr variables, IInputPtr input, IOutputPtr output);
+	Machine(IValueStorePtr variables, IInputPtr input, IOutputPtr output);
 
-    void Execute(ProgramPtr program) const override;
+	void Execute(ProgramPtr program) const override;
 
 private:
-    IValueStorePtr variables_;
-    IInputPtr input_;
-    IOutputPtr output_;
+	IValueStorePtr variables_;
+	IInputPtr input_;
+	IOutputPtr output_;
 };

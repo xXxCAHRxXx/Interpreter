@@ -2,13 +2,15 @@
 
 #include "IInstruction.hpp"
 #include "Label.hpp"
+#include "operation/ToBoolOperation.hpp"
 
 class JumpZeroInstruction final : public IInstruction {
 public:
-    JumpZeroInstruction(Label label);
+	JumpZeroInstruction(Label label);
 
-    void Execute(IExecutionContext& context) const override;
+	void Execute(IExecutionContext& context) const override;
 
 private:
-    Label label_;
+	Label label_;
+	ToBoolOperation to_bool_operation_;
 };

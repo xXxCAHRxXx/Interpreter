@@ -1,8 +1,8 @@
 add_library(tree
-    evaluator/ExpressionEvaluator.cpp
+	evaluator/ExpressionEvaluator.cpp
 
-    statement/StatementExecutor.cpp
+	statement/StatementExecutor.cpp
 )
 
 target_include_directories(tree PUBLIC ${PROJECT_SOURCE_DIR}/lib)
-target_link_libraries(tree PUBLIC ast runtime value Microsoft.GSL::GSL)
+target_link_libraries(tree PUBLIC ast runtime operation value Microsoft.GSL::GSL)

@@ -5,5 +5,5 @@
 #include "frontend/parser/json/JsonUtils.hpp"
 
 IStmtPtr WriteParser::Parse(const JsonParser& parser, const nlohmann::json& node) const {
-    return std::make_shared<Write>(parser.ParseExpression(GetField(node, "write")));
+	return std::make_shared<Write>(parser.ParseExpression(GetField(node, "write")));
 }

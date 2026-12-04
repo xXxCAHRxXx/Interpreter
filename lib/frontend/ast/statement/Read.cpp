@@ -6,9 +6,9 @@ Read::Read(std::string name)
 : name_(std::move(name)) { }
 
 const std::string& Read::GetName() const noexcept {
-    return name_;
+	return name_;
 }
 
 void Read::Accept(IStmtVisitor& visitor) const {
-    visitor.Visit(*this);
+	visitor.Visit(*this);
 }

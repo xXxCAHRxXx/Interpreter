@@ -4,5 +4,5 @@
 
 class SyntaxError : public InterpreterError {
 public:
-    using InterpreterError::InterpreterError;
+	using InterpreterError::InterpreterError;
 };

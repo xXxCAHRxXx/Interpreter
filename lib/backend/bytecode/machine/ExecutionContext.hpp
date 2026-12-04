@@ -11,28 +11,28 @@
 
 class ExecutionContext final : public IExecutionContext {
 public:
-    ExecutionContext(ProgramPtr program, IValueStorePtr variables, IInputPtr input, IOutputPtr output);
+	ExecutionContext(ProgramPtr program, IValueStorePtr variables, IInputPtr input, IOutputPtr output);
 
-    bool HasNext() const;
-    IInstructionPtr Next();
+	bool HasNext() const;
+	IInstructionPtr Next();
 
-    void PushToStack(const Value& value) override;
-    Value PopFromStack() override;
+	void PushToStack(const Value& value) override;
+	Value PopFromStack() override;
 
-    Value LoadVariable(std::string_view name) const override;
-    void StoreVariable(std::string_view name, const Value& value) override;
+	Value LoadVariable(std::string_view name) const override;
+	void StoreVariable(std::string_view name, const Value& value) override;
 
-    Value ReadInput() override;
-    void WriteOutput(const Value& value) override;
+	Value ReadInput() override;
+	void WriteOutput(const Value& value) override;
 
-    void Jump(const Label& label) override;
+	void Jump(const Label& label) override;
 
 private:
-    ProgramPtr program_;
-    IValueStorePtr variables_;
-    IInputPtr input_;
-    IOutputPtr output_;
+	ProgramPtr program_;
+	IValueStorePtr variables_;
+	IInputPtr input_;
+	IOutputPtr output_;
 
-    std::vector<Value> stack_;
-    Program::Iterator current_;
+	std::vector<Value> stack_;
+	Program::Iterator current_;
 };

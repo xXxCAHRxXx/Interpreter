@@ -12,47 +12,47 @@ ExecutionContext::ExecutionContext(ProgramPtr program, IValueStorePtr variables,
 , current_(program_->begin()) { }
 
 bool ExecutionContext::HasNext() const {
-    return current_ != program_->end();
+	return current_ != program_->end();
 }
 
 IInstructionPtr ExecutionContext::Next() {
-    IInstructionPtr instruction = *current_;
-    ++current_;
+	IInstructionPtr instruction = *current_;
+	++current_;
 
-    return instruction;
+	return instruction;
 }
 
 void ExecutionContext::PushToStack(const Value& value) {
-    stack_.push_back(value);
+	stack_.push_back(value);
 }
 
 Value ExecutionContext::PopFromStack() {
-    if (stack_.empty()) {
-        throw StackUnderflow();
-    }
+	if (stack_.empty()) {
+		throw StackUnderflow();
+	}
 
-    Value value = stack_.back();
-    stack_.pop_back();
+	Value value = stack_.back();
+	stack_.pop_back();
 
-    return value;
+	return value;
 }
 
 Value ExecutionContext::LoadVariable(std::string_view name) const {
-    return variables_->Get(name);
+	return variables_->Get(name);
 }
 
 void ExecutionContext::StoreVariable(std::string_view name, const Value& value) {
-    variables_->Set(name, value);
+	variables_->Set(name, value);
 }
 
 Value ExecutionContext::ReadInput() {
-    return input_->Read();
+	return input_->Read();
 }
 
 void ExecutionContext::WriteOutput(const Value& value) {
-    output_->Write(value);
+	output_->Write(value);
 }
 
 void ExecutionContext::Jump(const Label& label) {
-    current_ = program_->Find(label);
+	current_ = program_->Find(label);
 }

@@ -1,14 +1,15 @@
 #pragma once
 
+#include <cstdint>
+
 #include "IInstruction.hpp"
-#include "value/Value.hpp"
 
 class ConstantInstruction final : public IInstruction {
 public:
-    ConstantInstruction(const Value& value);
+	ConstantInstruction(std::int32_t value);
 
-    void Execute(IExecutionContext& context) const override;
+	void Execute(IExecutionContext& context) const override;
 
 private:
-    Value value_;
+	std::int32_t value_;
 };

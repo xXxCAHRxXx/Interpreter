@@ -9,15 +9,15 @@
 
 class IExpressionEvaluatorFactory {
 public:
-    IExpressionEvaluatorFactory(const IExpressionEvaluatorFactory&) = delete;
-    IExpressionEvaluatorFactory& operator=(const IExpressionEvaluatorFactory&) = delete;
+	IExpressionEvaluatorFactory(const IExpressionEvaluatorFactory&) = delete;
+	IExpressionEvaluatorFactory& operator=(const IExpressionEvaluatorFactory&) = delete;
 
-    virtual IExpressionEvaluatorPtr Create(IValueReaderPtr values) const = 0;
+	virtual IExpressionEvaluatorPtr Create(IValueReaderPtr values) const = 0;
 
-    virtual ~IExpressionEvaluatorFactory() = default;
+	virtual ~IExpressionEvaluatorFactory() = default;
 
 protected:
-    IExpressionEvaluatorFactory() = default;
+	IExpressionEvaluatorFactory() = default;
 };
 
 using IExpressionEvaluatorFactoryPtr = gsl::not_null<std::shared_ptr<IExpressionEvaluatorFactory>>;

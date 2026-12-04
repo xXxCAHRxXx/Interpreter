@@ -8,15 +8,15 @@ class IStmtVisitor;
 
 class IStmt {
 public:
-    IStmt(const IStmt&) = delete;
-    IStmt& operator=(const IStmt&) = delete;
+	IStmt(const IStmt&) = delete;
+	IStmt& operator=(const IStmt&) = delete;
 
-    virtual void Accept(IStmtVisitor& visitor) const = 0;
+	virtual void Accept(IStmtVisitor& visitor) const = 0;
 
-    virtual ~IStmt() = default;
+	virtual ~IStmt() = default;
 
 protected:
-    IStmt() = default;
+	IStmt() = default;
 };
 
 using IStmtPtr = gsl::not_null<std::shared_ptr<IStmt>>;

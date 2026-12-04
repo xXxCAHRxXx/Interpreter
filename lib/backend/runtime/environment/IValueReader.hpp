@@ -9,15 +9,15 @@
 
 class IValueReader {
 public:
-    IValueReader(const IValueReader&) = delete;
-    IValueReader& operator=(const IValueReader&) = delete;
+	IValueReader(const IValueReader&) = delete;
+	IValueReader& operator=(const IValueReader&) = delete;
 
-    virtual Value Get(std::string_view name) const = 0;
+	virtual Value Get(std::string_view name) const = 0;
 
-    virtual ~IValueReader() = default;
+	virtual ~IValueReader() = default;
 
 protected:
-    IValueReader() = default;
+	IValueReader() = default;
 };
 
 using IValueReaderPtr = gsl::not_null<std::shared_ptr<IValueReader>>;

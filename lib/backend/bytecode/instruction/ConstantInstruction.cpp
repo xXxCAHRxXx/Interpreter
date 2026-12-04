@@ -1,8 +1,10 @@
 #include "ConstantInstruction.hpp"
 
-ConstantInstruction::ConstantInstruction(const Value& value)
+#include "value/Int.hpp"
+
+ConstantInstruction::ConstantInstruction(std::int32_t value)
 : value_(value) { }
 
 void ConstantInstruction::Execute(IExecutionContext& context) const {
-    context.PushToStack(value_);
+	context.PushToStack(Int(value_));
 }

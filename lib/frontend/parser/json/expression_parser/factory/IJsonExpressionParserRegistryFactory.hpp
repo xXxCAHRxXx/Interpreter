@@ -8,15 +8,15 @@
 
 class IJsonExpressionParserRegistryFactory {
 public:
-    IJsonExpressionParserRegistryFactory(const IJsonExpressionParserRegistryFactory&) = delete;
-    IJsonExpressionParserRegistryFactory& operator=(const IJsonExpressionParserRegistryFactory&) = delete;
+	IJsonExpressionParserRegistryFactory(const IJsonExpressionParserRegistryFactory&) = delete;
+	IJsonExpressionParserRegistryFactory& operator=(const IJsonExpressionParserRegistryFactory&) = delete;
 
-    virtual JsonExpressionParserRegistry Create() const = 0;
+	virtual JsonExpressionParserRegistry Create() const = 0;
 
-    virtual ~IJsonExpressionParserRegistryFactory() = default;
+	virtual ~IJsonExpressionParserRegistryFactory() = default;
 
 protected:
-    IJsonExpressionParserRegistryFactory() = default;
+	IJsonExpressionParserRegistryFactory() = default;
 };
 
 using IJsonExpressionParserRegistryFactoryPtr = gsl::not_null<std::shared_ptr<IJsonExpressionParserRegistryFactory>>;
