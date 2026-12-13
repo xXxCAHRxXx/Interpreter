@@ -16,6 +16,10 @@ Value ElemOperation::Rules::operator()(const Array& container, const Int& index)
 	return container[index];
 }
 
+Value ElemOperation::Rules::operator()(const SExpr& container, const Int& index) const {
+	return (*this)(container.GetFields(), index);
+}
+
 template <typename Container, typename Index>
 Value ElemOperation::Rules::operator()(const Container&, const Index&) const {
 	throw TypeMismatch("element access is applied to incompatible operand types");

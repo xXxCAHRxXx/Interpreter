@@ -13,6 +13,7 @@
 #include "backend/bytecode/instruction/LengthInstruction.hpp"
 #include "backend/bytecode/instruction/LoadInstruction.hpp"
 #include "backend/bytecode/instruction/ReadInstruction.hpp"
+#include "backend/bytecode/instruction/SExprInstruction.hpp"
 #include "backend/bytecode/instruction/SetInstruction.hpp"
 #include "backend/bytecode/instruction/StoreInstruction.hpp"
 #include "backend/bytecode/instruction/StringInstruction.hpp"
@@ -54,6 +55,14 @@ void Compiler::Visit(const ArrayLiteral& node) {
 	}
 
 	builder_.AddInstruction(std::make_shared<ArrayInstruction>(node.GetElements().size()));
+}
+
+void Compiler::Visit(const SExprLiteral& node) {
+	for (const auto& field : node.GetFields()) {
+		field->Accept(*this);
+	}
+
+	builder_.AddInstruction(std::make_shared<SExprInstruction>(node.GetName(), node.GetFields().size()));
 }
 
 void Compiler::Visit(const BinOp& node) {

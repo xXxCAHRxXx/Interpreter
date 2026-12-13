@@ -22,6 +22,11 @@ void ElemAssignOperation::Rules::operator()(const Array& container, const Int& i
 	container[index] = value;
 }
 
+template <typename Element>
+void ElemAssignOperation::Rules::operator()(const SExpr& container, const Int& index, const Element& value) const {
+	(*this)(container.GetFields(), index, value);
+}
+
 template <typename Container, typename Index, typename Element>
 void ElemAssignOperation::Rules::operator()(const Container&, const Index&, const Element&) const {
 	throw TypeMismatch("element assignment is applied to incompatible operand types");

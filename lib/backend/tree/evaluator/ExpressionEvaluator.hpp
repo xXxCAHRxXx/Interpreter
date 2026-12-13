@@ -19,6 +19,7 @@ public:
 	void Visit(const IntLiteral& node) override;
 	void Visit(const StringLiteral& node) override;
 	void Visit(const ArrayLiteral& node) override;
+	void Visit(const SExprLiteral& node) override;
 	void Visit(const BinOp& node) override;
 	void Visit(const Length& node) override;
 

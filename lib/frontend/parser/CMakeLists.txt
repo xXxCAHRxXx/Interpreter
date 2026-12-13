@@ -19,6 +19,7 @@ add_library(parser
 	json/expression_parser/ElemParser.cpp
 	json/expression_parser/IntLiteralParser.cpp
 	json/expression_parser/LengthParser.cpp
+	json/expression_parser/SExprLiteralParser.cpp
 	json/expression_parser/StringLiteralParser.cpp
 	json/expression_parser/VarParser.cpp
 

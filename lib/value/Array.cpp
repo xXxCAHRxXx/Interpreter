@@ -2,11 +2,12 @@
 
 #include <istream>
 #include <ostream>
-#include <string_view>
 #include <utility>
 
 #include "Value.hpp"
 #include "error/IndexOutOfBounds.hpp"
+#include "operation/ReadOperation.hpp"
+#include "operation/WriteOperation.hpp"
 
 Array::Array()
 : value_(std::make_shared<std::vector<Value>>()) { }
@@ -43,54 +44,20 @@ bool Array::operator==(const Array& other) const noexcept {
 }
 
 std::ostream& operator<<(std::ostream& out, const Array& other) {
-	std::string_view separator;
-	out << '[';
-	for (const auto& item : other) {
-		out << separator;
-		other.write_operation_.Apply(out, item);
-		separator = ", ";
-	}
-
-	return out << ']';
+	return WriteOperation().Apply(out, other);
 }
 
 std::istream& operator>>(std::istream& in, Array& other) {
 	in >> std::ws;
 	if (in.peek() != '[') {
 		in.setstate(std::ios::failbit);
-
 		return in;
 	}
 
 	in.get();
-	in >> std::ws;
-	if (in.peek() == ']') {
-		in.get();
-		other = Array();
-
-		return in;
-	}
-
 	std::vector<Value> result;
-	Value item;
-	while (other.read_operation_.Apply(in, item)) {
-		result.push_back(item);
-		in >> std::ws;
-		if (in.peek() == ']') {
-			in.get();
-			other = Array(std::move(result));
-
-			return in;
-		}
-
-		if (in.peek() != ',') {
-			break;
-		}
-
-		in.get();
+	if (ReadOperation().ReadFields(in, ']', result)) {
+		other = Array(std::move(result));
 	}
-
-	in.setstate(std::ios::failbit);
-
 	return in;
 }
