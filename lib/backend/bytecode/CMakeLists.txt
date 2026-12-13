@@ -10,6 +10,7 @@ add_library(bytecode
 	instruction/ConstantInstruction.cpp
 	instruction/StringInstruction.cpp
 	instruction/ArrayInstruction.cpp
+	instruction/SExprInstruction.cpp
 	instruction/ElemInstruction.cpp
 	instruction/LengthInstruction.cpp
 	instruction/SetInstruction.cpp

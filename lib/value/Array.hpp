@@ -6,8 +6,6 @@
 #include <vector>
 
 #include "Int.hpp"
-#include "operation/ReadOperation.hpp"
-#include "operation/WriteOperation.hpp"
 
 class Value;
 
@@ -32,6 +30,4 @@ public:
 
 private:
 	std::shared_ptr<std::vector<Value>> value_;
-	ReadOperation read_operation_;
-	WriteOperation write_operation_;
 };

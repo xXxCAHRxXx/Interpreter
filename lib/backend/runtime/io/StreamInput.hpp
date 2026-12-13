@@ -14,4 +14,5 @@ public:
 private:
 	std::istream& in_;
 	ReadOperation read_operation_;
+	bool has_read_value_ = false;
 };

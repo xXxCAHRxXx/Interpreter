@@ -31,6 +31,14 @@ bool Lt::Rules::operator()(const Array& lhs, const Array& rhs) const {
 	return false;
 }
 
+bool Lt::Rules::operator()(const SExpr& lhs, const SExpr& rhs) const {
+	if (lhs.GetName() != rhs.GetName()) {
+		return lhs.GetName() < rhs.GetName();
+	}
+
+	return (*this)(lhs.GetFields(), rhs.GetFields());
+}
+
 template <typename Left, typename Right>
 bool Lt::Rules::operator()(const Left&, const Right&) const {
 	throw TypeMismatch("binary operation Lt is applied to incompatible operand types");

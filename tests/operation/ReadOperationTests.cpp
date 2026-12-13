@@ -72,6 +72,19 @@ TEST(ReadOperationTest, Apply_SeveralValues_ReadsThemInOrder) {
 	EXPECT_EQ(third, Value(Array(std::vector<Value>{Int(2)})));
 }
 
+TEST(ReadOperationTest, Apply_BareSExpr_StopsAtTheLineBreak) {
+	ReadOperation operation;
+	std::istringstream in("Nil \t\n42");
+	Value value;
+
+	ASSERT_TRUE(operation.Apply(in, value));
+	EXPECT_EQ(value, Value(SExpr("Nil", Array())));
+	EXPECT_EQ(in.peek(), '\n');
+
+	ASSERT_TRUE(operation.Apply(in, value));
+	EXPECT_EQ(value, Value(Int(42)));
+}
+
 TEST(ReadOperationTest, Apply_Word_SetsFailState) {
 	ReadOperation operation;
 	std::istringstream in("abc");
@@ -110,4 +123,14 @@ TEST(ReadOperationTest, Apply_FailedRead_KeepsPreviousValue) {
 	operation.Apply(in, value);
 
 	EXPECT_EQ(value, Value(String("old")));
+}
+
+TEST(ReadOperationTest, Apply_ArrayWithInvalidSeparator_LeavesItInTheStream) {
+	ReadOperation operation;
+	std::istringstream in("[1 x");
+	Value value;
+
+	EXPECT_FALSE(operation.Apply(in, value));
+	in.clear();
+	EXPECT_EQ(in.peek(), 'x');
 }

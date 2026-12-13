@@ -38,6 +38,10 @@ nlohmann::json Array(std::vector<nlohmann::json> elements) {
 	return {{"array", std::move(elements)}};
 }
 
+nlohmann::json SExpr(const std::string& name, std::vector<nlohmann::json> fields = {}) {
+	return {{"sexp", name}, {"args", std::move(fields)}};
+}
+
 nlohmann::json Var(const std::string& name) {
 	return {{"var", name}};
 }
@@ -558,6 +562,93 @@ TEST_P(InterpreterTest, Run_ChangeArrayThroughAssignedVariable_ChangesOriginal) 
 	Run(program);
 
 	EXPECT_EQ(output.str(), "[5, 2]\n");
+}
+
+TEST_P(InterpreterTest, Run_NestedSExpr_WritesFieldsInOrder) {
+	nlohmann::json program = node::Write(node::SExpr(
+	    "Pair", {node::BinOp("+", node::Const(2), node::Const(3)), node::SExpr("Box", {node::SExpr("Empty")})}));
+
+	Run(program);
+
+	EXPECT_EQ(output.str(), "Pair (5, Box (Empty))\n");
+}
+
+TEST_P(InterpreterTest, Run_SExprFieldsCanBeIndexedAndChangedThroughAnAlias) {
+	nlohmann::json program = node::Seq(
+	    {node::Assign("a", node::SExpr("Pair", {node::Const(10), node::SExpr("Box", {node::Const(20)})})),
+	     node::Assign("b", node::Var("a")),
+	     node::Set(node::Elem(node::Var("b"), node::Const(1)), node::Const(0), node::Const(50)),
+	     node::Write(node::Elem(node::Elem(node::Var("a"), node::Const(1)), node::Const(0))),
+	     node::Write(node::Length(node::Var("a"))),
+	     node::Write(node::Length(node::SExpr("Empty")))});
+
+	Run(program);
+
+	EXPECT_EQ(output.str(), "50\n2\n0\n");
+}
+
+TEST_P(InterpreterTest, Run_SExprComparisons_UseNameAndFields) {
+	nlohmann::json pair = node::SExpr("Pair", {node::Const(1), node::Const(2)});
+	nlohmann::json program = node::Seq(
+	    {node::Write(node::BinOp("==", pair, pair)),
+	     node::Write(node::BinOp("==", pair, node::SExpr("Point", {node::Const(1), node::Const(2)}))),
+	     node::Write(node::BinOp("!=", pair, node::SExpr("Point", {node::Const(1), node::Const(2)}))),
+	     node::Write(node::BinOp("==", pair, node::Array({node::Const(1), node::Const(2)}))),
+	     node::Write(node::BinOp("<", pair, node::SExpr("Point"))),
+	     node::Write(node::BinOp("<", node::SExpr("Pair", {node::Const(9)}), pair)),
+	     node::Write(node::BinOp("<", pair, node::SExpr("Pair", {node::Const(1), node::Const(3)})))});
+
+	Run(program);
+
+	EXPECT_EQ(output.str(), "1\n0\n1\n0\n1\n1\n1\n");
+}
+
+TEST_P(InterpreterTest, Run_SExprInequalityWithDifferentFieldKinds_WritesOne) {
+	nlohmann::json program = node::Write(node::BinOp("!=",
+	    node::SExpr("Box", {node::Const(7)}), node::SExpr("Box", {node::Array({node::Const(7)})})));
+
+	Run(program);
+
+	EXPECT_EQ(output.str(), "1\n");
+}
+
+TEST_P(InterpreterTest, Run_ConsAndNilLiterals_WriteList) {
+	nlohmann::json tail = node::SExpr("cons", {node::Const(2), node::SExpr("nil")});
+	nlohmann::json program = node::Write(node::SExpr("cons", {node::Const(1), std::move(tail)}));
+
+	Run(program);
+
+	EXPECT_EQ(output.str(), "{1, 2}\n");
+}
+
+TEST_P(InterpreterTest, Run_ReadSExpr_WritesReferenceFormat) {
+	input.str("Pair({1, 2}, Nil), {}");
+	nlohmann::json program = node::Seq(
+	    {node::Read("a"), node::Write(node::Var("a")), node::Read("b"), node::Write(node::Var("b"))});
+
+	Run(program);
+
+	EXPECT_EQ(output.str(), "Pair ({1, 2}, Nil)\n{}\n");
+}
+
+TEST_P(InterpreterTest, Run_ReadSExprWithEmptyParentheses_ThrowsInvalidInput) {
+	input.str("Box()");
+
+	EXPECT_THROW(Run(node::Read("a")), InvalidInput);
+}
+
+TEST_P(InterpreterTest, Run_SExprFieldOutsideBounds_ThrowsIndexOutOfBounds) {
+	nlohmann::json program = node::Write(node::Elem(node::SExpr("Box", {node::Const(7)}), node::Const(1)));
+
+	EXPECT_THROW(Run(program), IndexOutOfBounds);
+}
+
+TEST_P(InterpreterTest, Run_SExprWithInvalidJson_ThrowsSyntaxError) {
+	nlohmann::json missing_args = node::Write({{"sexp", "Pair"}});
+	nlohmann::json non_array_args = node::Write({{"sexp", "Pair"}, {"args", 1}});
+
+	EXPECT_THROW(Run(missing_args), SyntaxError);
+	EXPECT_THROW(Run(non_array_args), SyntaxError);
 }
 
 TEST_P(InterpreterTest, Run_StringLiteralInLoop_StartsFreshEachIteration) {

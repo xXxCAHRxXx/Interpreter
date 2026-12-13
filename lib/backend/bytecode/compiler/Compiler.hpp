@@ -10,6 +10,7 @@
 #include "frontend/ast/expression/Elem.hpp"
 #include "frontend/ast/expression/IntLiteral.hpp"
 #include "frontend/ast/expression/Length.hpp"
+#include "frontend/ast/expression/SExprLiteral.hpp"
 #include "frontend/ast/expression/StringLiteral.hpp"
 #include "frontend/ast/expression/Var.hpp"
 #include "frontend/ast/expression/visitor/IExprVisitor.hpp"
@@ -36,6 +37,7 @@ public:
 	void Visit(const IntLiteral& node) override;
 	void Visit(const StringLiteral& node) override;
 	void Visit(const ArrayLiteral& node) override;
+	void Visit(const SExprLiteral& node) override;
 	void Visit(const BinOp& node) override;
 	void Visit(const Length& node) override;
 

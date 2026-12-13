@@ -8,6 +8,7 @@
 #include "frontend/ast/expression/Elem.hpp"
 #include "frontend/ast/expression/IntLiteral.hpp"
 #include "frontend/ast/expression/Length.hpp"
+#include "frontend/ast/expression/SExprLiteral.hpp"
 #include "frontend/ast/expression/StringLiteral.hpp"
 #include "frontend/ast/expression/Var.hpp"
 
@@ -45,6 +46,16 @@ void ExpressionEvaluator::Visit(const ArrayLiteral& node) {
 	}
 
 	result_ = Array(std::move(elements));
+}
+
+void ExpressionEvaluator::Visit(const SExprLiteral& node) {
+	std::vector<Value> fields;
+	fields.reserve(node.GetFields().size());
+	for (const auto& field : node.GetFields()) {
+		fields.push_back(Evaluate(field));
+	}
+
+	result_ = SExpr(node.GetName(), Array(std::move(fields)));
 }
 
 void ExpressionEvaluator::Visit(const BinOp& node) {

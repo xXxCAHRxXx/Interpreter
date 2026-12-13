@@ -4,6 +4,7 @@ add_library(ast
 	expression/Elem.cpp
 	expression/IntLiteral.cpp
 	expression/Length.cpp
+	expression/SExprLiteral.cpp
 	expression/StringLiteral.cpp
 	expression/Var.cpp
 
